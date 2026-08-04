@@ -1,0 +1,22 @@
+feat: refactor monolithic jobscraper into modular python API
+
+This commit fundamentally restructures the project from a single monolithic 
+script to a robust, modular, and configurable Python API.
+
+Key improvements include:
+- **Configuration Management**: Implemented Pydantic models in `config.py` to 
+  eliminate hardcoded variables and validate incoming settings dynamically.
+- **Resilient Scraping**: Extracted JobSpy logic into `scraper.py`, adding 
+  randomized delay intervals (jitter) to circumvent rate-limiting blocks.
+- **Robust Filtering**: Isolated regex inclusion/exclusion logic in `filter.py` 
+  to cleanly remove irrelevant or seniority-mismatched roles.
+- **Dynamic Scoring**: Implemented a weighted skill-matching algorithm in 
+  `scorer.py` allowing custom importance assigned to specific technologies.
+- **Multi-Format Export**: Built `exporter.py` for simultaneous data extraction 
+  to CSV, JSON, and XLSX while retaining in-memory DataFrame output.
+- **API Facade**: Introduced `api.py` orchestrating the scraper pipeline 
+  through a centralized `JobFinder` class.
+- **Documentation & Setup**: Updated root `README.md`, added `requirements.txt`, 
+  `.env.example`, and a comprehensive `.gitignore` preventing exports/venv leaks.
+- **Testing Scripts**: Included `test.py` and `test_cr.py` illustrating end-to-end 
+  internal API implementations.
